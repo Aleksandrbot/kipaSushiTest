@@ -1,0 +1,158 @@
+<!--список заказов-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы - Админ панель</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .badge-delivery {
+            background-color: #17a2b8;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .badge-pickup {
+            background-color: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .badge-secondary {
+            background-color: #6c757d;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .comment-cell {
+            max-width: 200px;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+        .no-comment {
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/orders">📋 Админ панель</a>
+        <div>
+            <a href="/admin/dishes" class="btn btn-outline-light">🍣 Блюда</a>
+            <a href="/admin/categories" class="btn btn-outline-light">📁 Категории</a>
+            <a href="/admin/orders" class="btn btn-outline-light">📦 Заказы</a>
+            <form method="post" th:action="@{/logout}" style="display: inline;">
+                <button type="submit" class="btn btn-danger">Выйти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2>Управление заказами</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead class="table-dark">
+            <tr>
+                <th>Номер заказа</th>
+                <th>
+                    <a href="javascript:void(0)" onclick="sortBy('createdAt')" class="sort-btn text-white">
+                        Дата
+                        <span th:if="${sortBy == 'createdAt'}" th:text="${direction == 'asc' ? '↑' : '↓'}"></span>
+                    </a>
+                </th>
+                <th>Клиент</th>
+                <th>Телефон</th>
+                <th>Адрес</th>
+                <th>Сумма</th>
+                <th>Способ получения</th>
+                <th>Комментарий</th>
+                <th>
+                    <a href="javascript:void(0)" onclick="sortBy('status')" class="sort-btn text-white">
+                        Статус
+                        <span th:if="${sortBy == 'status'}" th:text="${direction == 'asc' ? '↑' : '↓'}"></span>
+                    </a>
+                </th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.orderNumber}"></td>
+                <td th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${order.clientName}"></td>
+                <td th:text="${order.clientPhone}"></td>
+                <td th:text="${order.deliveryAddress}"></td>
+                <td th:text="'₽' + ${order.totalSum}"></td>
+
+                <!-- Колонка "Способ получения" -->
+                <td>
+                    <span th:if="${order.deliveryType == 'DELIVERY'}" class="badge-delivery">
+                        🚚 Доставка
+                    </span>
+                    <span th:if="${order.deliveryType == 'PICKUP'}" class="badge-pickup">
+                        🏠 Самовывоз
+                    </span>
+                    <span th:if="${order.deliveryType == null}" class="badge-secondary">
+                        ❓ Не указан
+                    </span>
+                </td>
+
+                <!-- Колонка "Комментарий" -->
+                <td class="comment-cell">
+                    <span th:if="${order.comment != null and order.comment != ''}" th:text="${order.comment}"></span>
+                    <span th:unless="${order.comment != null and order.comment != ''}" class="no-comment">—</span>
+                </td>
+
+                <!-- Колонка "Статус" -->
+                <td>
+                    <form method="post" th:action="@{/admin/order/{id}/status(id=${order.id})}">
+                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option th:each="s : ${statuses}"
+                                    th:value="${s}"
+                                    th:text="${s}"
+                                    th:selected="${s == order.status}">
+                            </option>
+                        </select>
+                    </form>
+                </td>
+
+                <!-- Колонка "Действия" -->
+                <td>
+                    <a th:href="@{/admin/order/{id}(id=${order.id})}" class="btn btn-sm btn-info">Детали</a>
+                    <a th:href="@{/admin/order/delete/{id}(id=${order.id})}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Удалить заказ №' + '${order.orderNumber}' + '?')">Удалить</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function sortBy(field) {
+        let currentSort = '[[${sortBy}]]';
+        let currentDirection = '[[${direction}]]';
+        let newDirection = 'desc';
+
+        if (currentSort === field && currentDirection === 'desc') {
+            newDirection = 'asc';
+        }
+
+        window.location.href = '/admin/orders?page=0&size=' + '[[${pageSize}]]' +
+            '&sortBy=' + field + '&direction=' + newDirection +
+            '&status=' + '[[${currentStatus}]]';
+    }
+</script>
+
+</body>
+</html>

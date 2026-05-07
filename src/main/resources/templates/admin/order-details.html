@@ -1,0 +1,69 @@
+<!--детали заказа-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали заказа №</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/orders">📋 Админ панель</a>
+        <div>
+            <a href="/admin/dishes" class="btn btn-outline-light">🍣 Блюда</a>
+            <a href="/admin/orders" class="btn btn-outline-light">📦 Заказы</a>
+            <form method="post" th:action="@{/logout}" style="display: inline;">
+                <button type="submit" class="btn btn-danger">Выйти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2>Номер заказа: <span th:text="${order.orderNumber}" class="badge bg-dark fs-4"></span></h2>
+    <p><strong>Дата:</strong> <span th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></span></p>
+    <p><strong>Статус:</strong> <span th:text="${order.status}" class="badge bg-info"></span></p>
+
+    <hr>
+    <h4>Информация о клиенте</h4>
+    <p><strong>Имя:</strong> <span th:text="${order.clientName}"></span></p>
+    <p><strong>Телефон:</strong> <span th:text="${order.clientPhone}"></span></p>
+    <p><strong>Способ получения:</strong>
+        <span th:if="${order.deliveryType == 'DELIVERY'}">🚚 Доставка</span>
+        <span th:if="${order.deliveryType == 'PICKUP'}">🏠 Самовывоз</span>
+    </p>
+    <p><strong>Адрес:</strong> <span th:text="${order.deliveryAddress}"></span></p>
+    <p><strong>Комментарий:</strong> <span th:text="${order.comment}"></span></p>
+
+    <hr>
+    <h4>Состав заказа</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Блюдо</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${order.orderItems}">
+            <td th:text="${item.dishName}"></td>
+            <td th:text="'₽' + ${item.dishPrice}"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="'₽' + ${item.dishPrice * item.quantity}"></td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr class="table-active">
+            <th colspan="3">Итого:</th>
+            <th th:text="'₽' + ${order.totalSum}"></th>
+        </tr>
+        </tfoot>
+    </table>
+
+    <a href="/admin/orders" class="btn btn-secondary mt-3">← Назад к заказам</a>
+</div>
+</body>
+</html>

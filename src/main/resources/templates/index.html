@@ -1,0 +1,72 @@
+<!--главная страница с меню-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Кипа Суши - доставка роллов</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/mobile-client.css}">
+    <link rel="stylesheet" th:href="@{/css/client.css}">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">🍣 Кипа Суши</a>
+
+        <div class="d-none d-md-flex gap-3">
+            <span class="text-light small">📍 Сакко и Ванцетти, 31</span>
+            <span class="text-light small">📞 8(383)383-06-04</span>
+            <span class="text-light small">🕐 11:00-23:00</span>
+            <span class="text-light small">📧 kak.1987@mail.ru</span>
+        </div>
+
+        <a href="/cart" class="btn btn-outline-light">🛒 Корзина <span id="cartCount" class="badge bg-danger">0</span></a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Наши категории</h1>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="cat : ${categories}">
+            <div class="card h-100">
+                <img th:if="${cat.imagePath}"
+                     th:src="${cat.imagePath}"
+                     class="card-img-top"
+                     style="height: 200px; object-fit: cover;">
+                <img th:unless="${cat.imagePath}"
+                     src="/images/placeholder.jpg"
+                     class="card-img-top"
+                     style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title" th:text="${cat.name}"></h5>
+                    <p class="card-text" th:text="${cat.description}"></p>
+                    <a th:href="@{/category/{id}(id=${cat.id})}" class="btn btn-primary">Смотреть блюда</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateCartCount() {
+        fetch('/cart/count')
+            .then(response => response.json())
+            .then(data => {
+                const cartCountSpan = document.getElementById('cartCount');
+                if (cartCountSpan) {
+                    cartCountSpan.innerText = data.count;
+                }
+            })
+            .catch(error => console.error('Ошибка:', error));
+    }
+
+    // Обновляем счетчик при загрузке страницы
+    updateCartCount();
+</script>
+
+<div th:replace="~{fragments/chat-widget :: chatWidget}"></div>
+
+</body>
+</html>
