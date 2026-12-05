@@ -1,0 +1,262 @@
+/* ============================================
+   МОБИЛЬНЫЕ СТИЛИ ТОЛЬКО ДЛЯ ГОСТЕВОЙ ЧАСТИ
+   ============================================ */
+
+/* Базовые настройки */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Адаптивные изображения */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Основные медиа-запросы для телефонов */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+        padding-bottom: 20px;
+    }
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Навигация */
+    .navbar .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 8px 12px;
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .navbar .btn-outline-light {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    /* Заголовки */
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h4 {
+        font-size: 1.2rem;
+    }
+
+    /* Карточки категорий и блюд */
+    .card {
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+    .card-img-top {
+        height: 150px !important;
+    }
+
+    .card-body {
+        padding: 12px;
+    }
+
+    .card-title {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .card-text {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* Сетка для карточек */
+    .row.g-2 {
+        margin-left: -6px;
+        margin-right: -6px;
+    }
+
+    .col-6 {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    /* Кнопки */
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .btn-primary {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    /* Корзина */
+    .table {
+        font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px 6px;
+        vertical-align: middle;
+    }
+
+    .cart-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cart-actions .btn {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    /* Форма оформления заказа */
+    .delivery-option {
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+
+    .delivery-title {
+        font-size: 16px;
+    }
+
+    .delivery-desc {
+        font-size: 12px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 16px; /* Предотвращает зум на iOS */
+        padding: 10px 12px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    .btn-order {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    /* Кнопка "В корзину" на странице блюд */
+    .quantity-input {
+        width: 60px !important;
+    }
+
+    /* Уведомления */
+    .alert {
+        font-size: 13px;
+        padding: 8px 12px;
+        top: 70px !important;
+        right: 10px !important;
+        left: 10px !important;
+        width: auto !important;
+        text-align: center;
+    }
+
+    /* Чат-виджет */
+    .chat-window {
+        width: calc(100% - 40px) !important;
+        max-width: 350px;
+        height: 450px !important;
+        bottom: 80px !important;
+        right: 20px !important;
+    }
+
+    .chat-toggle {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 24px !important;
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 13px;
+    }
+
+    /* Страница успешного заказа */
+    .order-success-container {
+        padding: 20px;
+    }
+
+    .order-success-container h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Для очень маленьких экранов (iPhone SE, 375px) */
+@media (max-width: 480px) {
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .navbar .btn-outline-light {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .card-title {
+        font-size: 14px;
+    }
+
+    .card-img-top {
+        height: 120px !important;
+    }
+
+    .btn-primary {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    .table th,
+    .table td {
+        font-size: 11px;
+        padding: 6px 4px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Улучшение тач-целей */
+button,
+.btn,
+a,
+[onclick] {
+    cursor: pointer;
+    touch-action: manipulation;
+    min-height: 44px; /* Рекомендация Apple для тач-целей */
+}
+
+/* Плавная прокрутка */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Отключаем hover эффекты на мобильных */
+@media (max-width: 768px) {
+    .btn:hover,
+    .card:hover {
+        transform: none !important;
+    }
+}
