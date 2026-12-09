@@ -1,17 +1,17 @@
 # Нумерованный список проблем
 
-1. **DishServiceImpl, OrderServiceImpl** — пустые классы-заглушки
-2. **Интерфейсы DishService, OrderService** — пустые
-3. **OrderRequestDto** — пустой класс
++1. **DishServiceImpl, OrderServiceImpl** — пустые классы-заглушки
++2. **Интерфейсы DishService, OrderService** — пустые
++3. **OrderRequestDto** — пустой класс
 4. **Нет валидации DTO/форм** — хотя `spring-boot-starter-validation` подключён
-5. **Контроллеры работают напрямую с репозиториями** — нет сервисного слоя
++5. **Контроллеры работают напрямую с репозиториями** — нет сервисного слоя
 6. **OrderRepository.findAllOrderByStatusAsc/Desc** — `@Query` без `countQuery` (пагинация может падать)
-7. **generateOrderNumber()** — потенциальный race condition, парсинг `substring(1)` хрупкий
++7. **generateOrderNumber()** — потенциальный race condition, парсинг `substring(1)` хрупкий
 8. **Удаление блюда/категории без проверки связей** — каскады
 9. **CSRF отключён только для `/cart/**`** — но OrderController использует `_csrf` — ок, но cart AJAX не передаёт токен (и не надо, раз отключено)
-10. **OrderRequestDto не используется** — форма шлёт параметры напрямую
++10. **OrderRequestDto не используется** — форма шлёт параметры напрямую
 11. **Нет обработки ошибок** — глобальный `@ControllerAdvice` отсутствует
-12. **AdminController.updateStatus** — `orElseThrow()` без сообщения
++12. **AdminController.updateStatus** — `orElseThrow()` без сообщения
 13. **В CartController дублируется логика**, нет ограничения на отрицательное количество
 14. **Тесты** — только `KipasushiApplicationTests` (пустой контекст), testcontainers подключены но не используются
 15. **chat-widget.html** содержит закомментированную копию старой версии (мусор)
