@@ -1,6 +1,7 @@
 package com.kipasushi.controller;
 
 import com.kipasushi.dto.CartItemDto;
+import com.kipasushi.dto.OrderRequestDto;
 import com.kipasushi.model.Dish;
 import com.kipasushi.repository.DishRepository;
 import lombok.RequiredArgsConstructor;
@@ -61,6 +62,12 @@ public class CartController {
 
         model.addAttribute("cartItems", cart);
         model.addAttribute("total", total);
+
+        // ⬇⬇⬇ ВОТ ЭТА ПРАВКА ⬇⬇⬇
+        if (!model.containsAttribute("orderRequestDto")) {
+            model.addAttribute("orderRequestDto", new OrderRequestDto());
+        }
+
         return "cart";
     }
 
