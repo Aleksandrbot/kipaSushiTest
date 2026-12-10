@@ -1,5 +1,6 @@
 package com.kipasushi.service.impl;
 
+import com.kipasushi.exception.NotFoundException;
 import com.kipasushi.model.Category;
 import com.kipasushi.model.Dish;
 import com.kipasushi.repository.CategoryRepository;
@@ -29,7 +30,7 @@ public class DishServiceImpl implements DishService {
     @Override
     public Dish findById(Long id) {
         return dishRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Блюдо не найдено: " + id));
+                .orElseThrow(() -> new NotFoundException("Блюдо не найдено: " + id));
     }
 
     @Override
@@ -41,8 +42,7 @@ public class DishServiceImpl implements DishService {
     @Transactional
     public Dish save(Dish dish, Long categoryId, MultipartFile imageFile) {
         Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new RuntimeException("Категория не найдена: " + categoryId));
-        dish.setCategory(category);
+                .orElseThrow(() -> new NotFoundException("Категория не найдена: " + categoryId));
 
         if (imageFile != null && !imageFile.isEmpty()) {
             // если редактируем и есть старая картинка — удаляем её

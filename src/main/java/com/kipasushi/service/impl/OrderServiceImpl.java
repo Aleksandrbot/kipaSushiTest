@@ -2,6 +2,7 @@ package com.kipasushi.service.impl;
 
 import com.kipasushi.dto.CartItemDto;
 import com.kipasushi.dto.OrderRequestDto;
+import com.kipasushi.exception.NotFoundException;
 import com.kipasushi.model.Order;
 import com.kipasushi.model.OrderItem;
 import com.kipasushi.repository.OrderItemRepository;
@@ -30,7 +31,7 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public Order createOrder(OrderRequestDto dto, List<CartItemDto> cart) {
         if (cart == null || cart.isEmpty()) {
-            throw new IllegalStateException("Корзина пуста");
+            throw new IllegalStateException("Корзина пуста");   // ← пока оставляем
         }
 
         BigDecimal totalSum = cart.stream()
@@ -68,7 +69,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order findById(Long id) {
         return orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Заказ не найден: " + id));
+                .orElseThrow(() -> new NotFoundException("Заказ не найден: " + id));
     }
 
     @Override

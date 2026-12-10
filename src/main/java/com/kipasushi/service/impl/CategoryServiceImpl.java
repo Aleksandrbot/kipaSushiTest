@@ -1,5 +1,6 @@
 package com.kipasushi.service.impl;
 
+import com.kipasushi.exception.NotFoundException;
 import com.kipasushi.model.Category;
 import com.kipasushi.repository.CategoryRepository;
 import com.kipasushi.service.CategoryService;
@@ -26,7 +27,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public Category findById(Long id) {
         return categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Категория не найдена: " + id));
+                .orElseThrow(() -> new NotFoundException("Категория не найдена: " + id));
     }
 
     @Override
